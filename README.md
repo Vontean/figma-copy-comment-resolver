@@ -1,24 +1,17 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Figma copy comments flowing through an agent into verified design writeback and resolution" />
+  <img src="assets/readme/hero.svg" width="100%" alt="Figma copy comments flowing through an agent into verified design writeback and resolution" />
 </p>
 
 # figma-copy-comment-resolver
 
 让 Agent 帮你把 Figma 里的文案反馈一次处理完：找到需要修改的文字，更新设计稿，检查页面效果，并把已经完成的评论标记为完成。
 
-它适合设计师、产品经理和内容团队在一次评审后留下了很多修改意见，不想再逐条打开评论、修改文字、检查页面、关闭评论的场景。
+它适合设计评审结束后，需要把几十到几百条文字反馈集中落实到设计稿，希望自动化高效处理的场景。
 
-## 使用场景
-
-- 设计评审结束后，需要把几十到几百条文字反馈集中落实到设计稿。
-- 不同的人用不同方式提意见：有人直接写出新文案，有人说“和上面一样”，也有人只写“这里删掉一点”。
-- 需要确认页面里的文字真的改对了、没有明显错位，然后把做完的评论统一标记为完成。
-- 希望把一次又一次重复的文案核对工作交给 Agent，而不是在 Figma 里反复手工操作。
-
-把类似下面的任务交给 Agent 即可开始：
+把类似下面的任务提示词交给 Agent 即可开始：
 
 ```text
-处理这个 Figma 文件中指定作者的文案评论，完成文案写回、验证，并 resolve 已完成的评论。
+处理这个 Figma 文件 %Figma Link% 中指定用户 @UserName 的文案评论，完成文案写回设计稿、验证，并 resolve 已完成的评论。
 ```
 
 ## 安装
@@ -28,6 +21,7 @@
 把下面的地址交给你的 Agent，并让它安装和启用这个 skill：
 
 ```text
+帮我安装这个 Skill 和检查、安装依赖项。
 https://github.com/Vontean/figma-copy-comment-resolver/tree/main/figma-comment-writeback
 ```
 
@@ -42,8 +36,9 @@ cp -R figma-copy-comment-resolver/figma-comment-writeback <skills-directory>/
 
 执行评论 resolve 还需要目标机器具备：
 
-- macOS、Chrome，以及已登录 Figma 的本机浏览器会话；
-- Python 3、Playwright 和 PyCryptodome：
+* macOS、Chrome，以及已登录 Figma 的本机浏览器会话；
+
+* Python 3、Playwright 和 PyCryptodome：
 
   ```bash
   python3 -m pip install --user playwright pycryptodome
