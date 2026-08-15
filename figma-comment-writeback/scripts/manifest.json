@@ -1,0 +1,12 @@
+{
+  "name": "Figma Comment Font Restore",
+  "id": "000000000000000006",
+  "api": "1.0.0",
+  "main": "restore_fonts.js",
+  "ui": "restore_fonts_ui.html",
+  "documentAccess": "dynamic-page",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
+}

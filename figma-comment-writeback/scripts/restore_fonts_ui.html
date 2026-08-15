@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Figma Comment Font Restore</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font: 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      body {
+        margin: 16px;
+        color: var(--figma-color-text, #1e1e1e);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: var(--figma-color-text-secondary, #666);
+        line-height: 1.45;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      button,
+      input[type="file"] {
+        font: inherit;
+      }
+      button {
+        padding: 7px 12px;
+        border: 0;
+        border-radius: 6px;
+        background: #18a0fb;
+        color: white;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      textarea,
+      pre {
+        box-sizing: border-box;
+        width: 100%;
+        border: 1px solid var(--figma-color-border, #d9d9d9);
+        border-radius: 6px;
+        background: var(--figma-color-bg, #fff);
+        color: inherit;
+      }
+      textarea {
+        min-height: 120px;
+        padding: 8px;
+        resize: vertical;
+      }
+      pre {
+        min-height: 240px;
+        max-height: 340px;
+        margin: 10px 0 0;
+        padding: 8px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      #file {
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Figma Comment Font Restore</h1>
+    <p>选择 agent 生成的恢复清单后会自动批量恢复原字体，不需要逐条确认。</p>
+    <div class="row">
+      <input id="file" type="file" accept=".json,application/json" />
+    </div>
+    <textarea id="manifest" placeholder="也可以粘贴 manifest JSON"></textarea>
+    <div class="row">
+      <button id="run" type="button" disabled>恢复字体</button>
+      <span id="state" aria-live="polite"></span>
+    </div>
+    <pre id="output" aria-live="polite">等待恢复清单…</pre>
+
+    <script>
+      const fileInput = document.getElementById('file');
+      const manifestInput = document.getElementById('manifest');
+      const runButton = document.getElementById('run');
+      const state = document.getElementById('state');
+      const output = document.getElementById('output');
+      let inputTimer;
+
+      function setReady() {
+        runButton.disabled = !manifestInput.value.trim();
+      }
+
+      function sendRestore() {
+        const manifestText = manifestInput.value.trim();
+        if (!manifestText) return;
+        state.textContent = '正在恢复…';
+        runButton.disabled = true;
+        parent.postMessage({
+          pluginMessage: { type: 'restore', manifestText },
+        }, '*');
+      }
+
+      function readFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          manifestInput.value = String(reader.result || '');
+          setReady();
+          sendRestore();
+        };
+        reader.onerror = () => {
+          state.textContent = '无法读取清单';
+        };
+        reader.readAsText(file);
+      }
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files[0]) readFile(fileInput.files[0]);
+      });
+      manifestInput.addEventListener('input', () => {
+        setReady();
+        clearTimeout(inputTimer);
+        if (manifestInput.value.trim()) {
+          inputTimer = setTimeout(sendRestore, 250);
+        }
+      });
+      runButton.addEventListener('click', sendRestore);
+
+      window.onmessage = (event) => {
+        const message = event.data && event.data.pluginMessage;
+        if (!message) return;
+        if (message.type === 'result') {
+          state.textContent = message.result.ok ? '恢复完成' : '存在未恢复项目';
+          output.textContent = JSON.stringify(message.result, null, 2);
+          setReady();
+        } else if (message.type === 'error') {
+          state.textContent = '恢复失败';
+          output.textContent = message.error;
+          setReady();
+        }
+      };
+    </script>
+  </body>
+</html>
