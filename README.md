@@ -25,28 +25,19 @@
 
 ### 推荐：让 Agent 直接安装
 
-把下面的地址交给支持 GitHub skill 安装的 Agent：
+把下面的地址交给你的 Agent，并让它安装和启用这个 skill：
 
 ```text
-安装并启用这个 skill：
 https://github.com/Vontean/figma-copy-comment-resolver/tree/main/figma-comment-writeback
-```
-
-在 Codex 中，Agent 使用 skill installer 的等价命令是：
-
-```bash
-python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/Vontean/figma-copy-comment-resolver/tree/main/figma-comment-writeback
 ```
 
 ### 手动安装
 
-将 `figma-comment-writeback/` 放入 Agent client 的 skills 目录。Codex 的默认目录是 `~/.codex/skills/`：
+将 `figma-comment-writeback/` 放入你的 Agent client 的 skills 目录：
 
 ```bash
 git clone https://github.com/Vontean/figma-copy-comment-resolver.git
-mkdir -p ~/.codex/skills
-cp -R figma-copy-comment-resolver/figma-comment-writeback ~/.codex/skills/
+cp -R figma-copy-comment-resolver/figma-comment-writeback <skills-directory>/
 ```
 
 执行评论 resolve 还需要目标机器具备：
@@ -58,7 +49,7 @@ cp -R figma-copy-comment-resolver/figma-comment-writeback ~/.codex/skills/
   python3 -m pip install --user playwright pycryptodome
   ```
 
-字体恢复需要 Figma Desktop。首次使用时，在 `Plugins → Development → Import plugin from manifest...` 导入 `figma-comment-writeback/scripts/manifest.json`；这个入口文件必须保持名为 `manifest.json`。之后由 Agent 直接把运行清单 JSON 交给插件，插件会自动批量执行。
+字体恢复需要 Figma Desktop。首次使用时，在 `Plugins → Development → Import plugin from manifest...` 导入仓库内置的字体恢复插件；之后由 Agent 把运行清单 JSON 交给插件，插件会自动批量执行。
 
 ## 工作链路
 
