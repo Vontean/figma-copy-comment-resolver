@@ -35,7 +35,7 @@ uv run --with pyyaml python ~/.codex/skills/.system/skill-creator/scripts/quick_
 - Python 3 + playwright（`pip install --user playwright`）+ pycryptodome；macOS 上 pip 若报 SSL 证书错，加 `--trusted-host pypi.org --trusted-host files.pythonhosted.org`。
 - resolve 脚本仅限 macOS + 本机 Chrome：复用 Chrome 的 figma.com 登录态（keychain「Chrome Safe Storage」解密 cookie）。
 - `restore_fonts.js` 的恢复核心需要在可加载原字体的 Figma Plugin API 环境中执行；REST API 不能替代字体写回。
-- 字体恢复默认由 agent 驱动 Figma Desktop：首次把 `scripts/manifest.json` 导入 Development Plugins，之后 agent 生成清单并交给插件批量执行。选择文件或粘贴 JSON 都会自动运行；当前 agent client 无法控制 Desktop 时，才需要一次任务级交接，不按评论逐条询问。
+- 字体恢复默认由 agent 驱动 Figma Desktop：首次把名为 `manifest.json` 的 `scripts/manifest.json` 导入 Development Plugins，之后 agent 直接粘贴运行清单 JSON，插件自动批量执行；选择文件是备用入口。当前 agent client 无法控制 Desktop 时，才需要一次任务级交接，不按评论逐条询问。
 - REST 拉取评论需要 Figma PAT：首次运行 `resolve_comments.py ... --setup-token` 交互录入，存 `~/.codex/API_Tokens/tokens.csv`（0600）。
 
 ## 凭据与隐私

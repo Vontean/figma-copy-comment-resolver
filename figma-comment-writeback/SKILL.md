@@ -27,7 +27,7 @@ description: Resolve Figma copy-review comments from review through closure. Use
 4. **定位目标文本**：优先使用评论的 `client_meta.node_id`；锚点位于 FRAME 时，结合框内 TEXT 的内容匹配、`node_offset` 坐标和 `absoluteBoundingBox` 判断目标。记录现文案、结论文案、节点 ID、置信度和评论类型。
 5. **生成对照表并按用户意图继续**：展示将要处理的节点、现文案、结论文案和冲突。用户只要求核对时，在此汇报；用户授权写回或要求完成流程时继续。结论或目标不明确的项目单独列出，不与明确项目混写。
 6. **写入并回读验证**：使用当前 agent client 可用的 Figma 编辑能力，逐批（每批 ≤10 个节点）替换 `characters`，遵守字体协议；写入后回读，确认新文案与结论文案一致。长文案同时检查容器高度和明显溢出。若使用临时替代字体，写入前记录原字体和恢复清单。
-7. **恢复原字体**：所有文案写入完成后，agent 生成恢复清单，在可控制的 Figma Desktop 中启动内置插件 `scripts/manifest.json`，加载清单并批量执行；读取插件返回结果并回读字体。一次任务只运行一次批处理，不逐条询问用户。当前 client 无法控制 Figma Desktop 时，才请求一次任务级交接；原字体仍不可加载的项目不 resolve。
+7. **恢复原字体**：所有文案写入完成后，agent 生成恢复清单，在可控制的 Figma Desktop 中启动内置插件 `scripts/manifest.json`，默认直接粘贴清单 JSON，插件会自动批量执行；读取插件返回结果并回读字体。只有返回 `ok: true` 且每个条目为 `restored`，字体恢复阶段才算完成。一次任务只运行一次批处理，不逐条询问用户。当前 client 无法控制 Figma Desktop 时，才请求一次任务级交接；原字体仍不可加载的项目不 resolve。
 8. **检查视觉结果**：对发生长文案、容器变化、字体恢复或定位不确定的区域截图检查，确认没有明显溢出、错位或意外设计变化。
 9. **批量 resolve**：只把写入成功、字体已恢复且已确认 no-op 的线程根 ID 写入清单，运行 `python3 scripts/resolve_comments.py <file_key> <ids_file>`。
 10. **验证收尾**：确认脚本成功结果与目标 ID 一致，并在可用时用 REST 交叉验证 `resolved_at`。未处理、字体恢复失败、resolve 失败或待确认的评论保留在结果清单中。
@@ -87,7 +87,7 @@ description: Resolve Figma copy-review comments from review through closure. Use
 ## 字体恢复
 
 - 恢复清单记录每个节点的原字体分段，以及写入后的 `expectedCharacters`；单字体节点优先使用 `whole` 模式，混合字体使用 `ranges` 或 `matchText` 模式。
-- 默认由 agent 在 Figma Desktop 运行内置插件：首次导入 `scripts/manifest.json`，之后把 agent 生成的清单交给插件；选择文件会自动执行，粘贴 JSON 也会自动执行。插件只访问当前文件，不联网，不需要用户逐条确认。
+- 默认由 agent 在 Figma Desktop 运行内置插件：首次导入名为 `manifest.json` 的 `scripts/manifest.json`，之后直接把 agent 生成的运行清单 JSON 粘贴给插件；输入完成后自动执行。文件选择是备用入口，不作为主要路径。插件只访问当前文件，不联网，不需要用户逐条确认。
 - 插件遇到不可用字体、节点不存在或文本已再次变化时，报告该项并跳过，不猜测替代字体；只有恢复并回读一致的项目进入 resolve 清单。
 
 ## 完成标准
