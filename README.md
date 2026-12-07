@@ -27,7 +27,7 @@ https://github.com/Vontean/figma-copy-comment-resolver/tree/main/vt-figma-commen
 
 ### 手动安装
 
-将 `vt-vt-figma-comment-writeback/` 放入你的 Agent client 的 skills 目录：
+将 `vt-figma-comment-writeback/` 放入你的 Agent client 的 skills 目录：
 
 ```bash
 git clone https://github.com/Vontean/figma-copy-comment-resolver.git
