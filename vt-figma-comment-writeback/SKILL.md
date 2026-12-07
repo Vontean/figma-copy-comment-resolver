@@ -1,6 +1,7 @@
 ---
-name: figma-copy-comment-resolver
+name: vt-figma-comment-writeback
 description: Resolve Figma copy-review comments from review through closure. Use when the user wants to review copy feedback in a Figma file, apply approved wording from comment threads to the design, or close comments whose requested copy changes have been verified.
+disable-model-invocation: true
 ---
 
 # Figma 文案评论处理

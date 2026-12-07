@@ -22,16 +22,16 @@
 
 ```text
 帮我安装这个 Skill 和检查、安装依赖项。
-https://github.com/Vontean/figma-copy-comment-resolver/tree/main/figma-comment-writeback
+https://github.com/Vontean/figma-copy-comment-resolver/tree/main/vt-figma-comment-writeback
 ```
 
 ### 手动安装
 
-将 `figma-comment-writeback/` 放入你的 Agent client 的 skills 目录：
+将 `vt-vt-figma-comment-writeback/` 放入你的 Agent client 的 skills 目录：
 
 ```bash
 git clone https://github.com/Vontean/figma-copy-comment-resolver.git
-cp -R figma-copy-comment-resolver/figma-comment-writeback <skills-directory>/
+cp -R figma-copy-comment-resolver/vt-figma-comment-writeback <skills-directory>/
 ```
 
 执行评论 resolve 还需要目标机器具备：
